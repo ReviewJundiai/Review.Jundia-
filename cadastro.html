@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Conta - Review Jundiaí</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para a página de cadastro */
+        .login-section .form-container {
+            border-top: 5px solid #191919; /* Preto */
+        }
+        .login-section .input-group input:focus {
+            border-color: #191919; /* Preto */
+        }
+        .login-section .cadastro-button:hover {
+            background-color: #e9ecef; /* Cinza claro para o hover */
+        }
+        /* Estilos para as mensagens de feedback */
+        #message-container {
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            text-align: center;
+            display: none; /* Começa escondido */
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">REVIEW JUNDIAÍ</a>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="planos.html">Planos</a></li>
+                <li><a href="index.html#reviews">Reviews</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <a href="#">🔍</a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="login-section">
+            <div class="form-container">
+                <h2>Crie sua Conta</h2>
+                <!-- Container para exibir mensagens de sucesso ou erro -->
+                <div id="message-container"></div>
+
+                <form id="cadastro-form">
+                    <div class="input-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="senha">Senha</label>
+                        <input type="password" id="senha" name="senha" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="confirmar-senha">Confirmar Senha</label>
+                        <input type="password" id="confirmar-senha" name="confirmar-senha" required>
+                    </div>
+                    
+                    <button type="submit" class="cta-button login-button">Cadastrar</button>
+
+                    <p class="separator">ou</p>
+
+                    <a href="login.html" class="cta-button cadastro-button">Já tenho uma conta</a>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Review Jundiaí. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Adicionando vida à página de cadastro
+        const form = document.getElementById('cadastro-form');
+        const password = document.getElementById('senha');
+        const emailInput = document.getElementById('email');
+        const confirmPassword = document.getElementById('confirmar-senha');
+        const messageContainer = document.getElementById('message-container');
+
+        form.addEventListener('submit', function(event) {
+            // Impede o envio padrão do formulário para que possamos validá-lo primeiro
+            event.preventDefault();
+
+            // Limpa mensagens anteriores e torna o container visível
+            messageContainer.textContent = '';
+            messageContainer.style.display = 'block';
+
+            // 1. Verifica se as senhas são iguais
+            if (password.value !== confirmPassword.value) {
+                // Se as senhas forem diferentes, exibe uma mensagem de erro
+                messageContainer.textContent = 'As senhas não coincidem. Por favor, tente novamente.';
+                messageContainer.className = 'error'; // Adiciona a classe de estilo de erro
+            } else {
+                const userEmail = emailInput.value;
+                // Se as senhas forem iguais, exibe a mensagem de sucesso
+                messageContainer.textContent = 'Cadastro realizado com sucesso! Você será redirecionado para o seu perfil.';
+                messageContainer.className = 'success'; // Adiciona a classe de estilo de sucesso
+
+                // Limpa o formulário
+                form.reset();
+
+                // Redireciona o usuário para a página de perfil após 3 segundos, simulando um login automático
+                setTimeout(function() {
+                    window.location.href = `perfil.html?email=${encodeURIComponent(userEmail)}`;
+                }, 3000); // 3000 milissegundos = 3 segundos
+            }
+        });
+    </script>
+
+</body>
+</html>

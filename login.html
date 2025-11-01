@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Review Jundiaí</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para a página de login para remover dourado/amarelo */
+        .login-section .form-container {
+            border-top: 5px solid #191919; /* Preto */
+        }
+        .login-section .input-group input:focus {
+            border-color: #191919; /* Preto */
+        }
+        .login-section .cadastro-button:hover {
+            background-color: #e9ecef; /* Cinza claro para o hover */
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">REVIEW JUNDIAÍ</a>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="planos.html">Planos</a></li>
+                <li><a href="index.html#reviews">Reviews</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="duvidas.html" class="help-button">Tire Dúvidas</a>
+            <a href="perfil.html" class="profile-button" title="Meu Perfil">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#191919"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm7.753 18.305c-.261-.586-.789-1.13-1.473-1.522-1.952-1.122-2.352-1.673-2.352-2.648 0-1.595 1.328-2.895 2.959-2.895 1.631 0 2.959 1.3 2.959 2.895 0 .975-.399 1.526-2.352 2.648-.684.392-1.212.936-1.473-1.522-.143.32-.143.695 0 1.015.261.586.789 1.13 1.473 1.522 1.952 1.122 2.352 1.673 2.352 2.648 0 .435-.111.846-.316 1.205-.206.359-.487.66-.82.894-1.282.914-2.933 1.41-4.684 1.41s-3.402-.496-4.684-1.41c-.333-.234-.614-.535-.82-.894-.205-.359-.316-.77-.316-1.205 0-.975.399-1.526 2.352-2.648.684-.392 1.212-.936 1.473-1.522.143-.32.143-.695 0-1.015-.261-.586-.789-1.13-1.473-1.522-1.952-1.122-2.352-1.673-2.352-2.648 0-1.595 1.328-2.895 2.959-2.895 1.631 0 2.959 1.3 2.959 2.895 0 .975-.399 1.526-2.352 2.648-.684.392-1.212.936-1.473-1.522z"/></svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="login-section">
+            <div class="form-container">
+                <h2>Acesse sua Conta</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="senha">Senha</label>
+                        <input type="password" id="senha" name="senha" required>
+                    </div>
+                    
+                    <button type="submit" class="cta-button login-button">Entrar</button>
+
+                    <p class="separator">ou</p>
+
+                    <a href="cadastro.html" class="cta-button cadastro-button">Criar Conta</a>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Review Jundiaí. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+            // Impede o envio padrão do formulário
+            event.preventDefault();
+
+            // Pega o valor do campo de e-mail
+            const email = document.getElementById('email').value;
+
+            // Verifica se o e-mail foi preenchido
+            if (email) {
+                // Simulação de verificação de assinante
+                const isSubscribed = (email.toLowerCase() === 'assinante@email.com');
+                
+                let redirectUrl = `perfil.html?email=${encodeURIComponent(email)}`;
+                if (isSubscribed) {
+                    redirectUrl += '&subscribed=true';
+                }
+                // Redireciona para a página de perfil, passando o e-mail como um parâmetro na URL
+                window.location.href = redirectUrl;
+            }
+        });
+    </script>
+
+</body>
+</html>

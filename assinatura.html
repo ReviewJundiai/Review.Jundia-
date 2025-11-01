@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Assinatura - Review Jundiaí</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        .payment-section .form-container {
+            border-top: 5px solid #191919;
+        }
+        .payment-section .input-group input:focus {
+            border-color: #191919;
+        }
+        .plan-summary {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .plan-summary h3 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+        .plan-summary p {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .card-details {
+            display: flex;
+            gap: 20px;
+        }
+        .card-details .input-group {
+            flex: 1;
+        }
+        #message-container {
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">REVIEW JUNDIAÍ</a>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="planos.html">Planos</a></li>
+                <li><a href="index.html#reviews">Reviews</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="duvidas.html" class="help-button">Tire Dúvidas</a>
+            <a href="perfil.html" class="profile-button" title="Meu Perfil">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#191919"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm7.753 18.305c-.261-.586-.789-1.13-1.473-1.522-1.952-1.122-2.352-1.673-2.352-2.648 0-1.595 1.328-2.895 2.959-2.895 1.631 0 2.959 1.3 2.959 2.895 0 .975-.399 1.526-2.352 2.648-.684.392-1.212.936-1.473-1.522-.143.32-.143.695 0 1.015.261.586.789 1.13 1.473 1.522 1.952 1.122 2.352 1.673 2.352 2.648 0 .435-.111.846-.316 1.205-.206.359-.487.66-.82.894-1.282.914-2.933 1.41-4.684 1.41s-3.402-.496-4.684-1.41c-.333-.234-.614-.535-.82-.894-.205-.359-.316-.77-.316-1.205 0-.975.399-1.526 2.352-2.648.684-.392 1.212-.936 1.473-1.522.143-.32.143-.695 0-1.015-.261-.586-.789-1.13-1.473-1.522-1.952-1.122-2.352-1.673-2.352-2.648 0-1.595 1.328-2.895 2.959-2.895 1.631 0 2.959 1.3 2.959 2.895 0 .975-.399 1.526-2.352 2.648-.684.392-1.212.936-1.473-1.522z"/></svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="payment-section login-section">
+            <div class="form-container">
+                <h2>Finalizar Assinatura</h2>
+
+                <div class="plan-summary">
+                    <h3 id="plan-name">Carregando plano...</h3>
+                    <p id="plan-price"></p>
+                </div>
+
+                <div id="message-container"></div>
+
+                <form id="payment-form">
+                    <div class="input-group">
+                        <label for="card-name">Nome no Cartão</label>
+                        <input type="text" id="card-name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="card-number">Número do Cartão</label>
+                        <input type="text" id="card-number" placeholder="0000 0000 0000 0000" required>
+                    </div>
+                    <div class="card-details">
+                        <div class="input-group">
+                            <label for="card-expiry">Validade (MM/AA)</label>
+                            <input type="text" id="card-expiry" placeholder="MM/AA" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="card-cvv">CVV</label>
+                            <input type="text" id="card-cvv" placeholder="123" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="cta-button login-button">Finalizar Pagamento</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Review Jundiaí. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const plan = urlParams.get('plan') || 'Bronze'; // Padrão para Bronze
+            const prices = { Bronze: 'R$ 30/mês', Prata: 'R$ 90/mês', Ouro: 'R$ 200/mês' };
+
+            document.getElementById('plan-name').textContent = `Plano ${plan}`;
+            document.getElementById('plan-price').textContent = prices[plan];
+
+            const paymentForm = document.getElementById('payment-form');
+            const messageContainer = document.getElementById('message-container');
+
+            paymentForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                // Simulação de validação
+                const cardName = document.getElementById('card-name').value;
+                const cardNumber = document.getElementById('card-number').value;
+                const cardExpiry = document.getElementById('card-expiry').value;
+                const cardCvv = document.getElementById('card-cvv').value;
+
+                if (!cardName || !cardNumber || !cardExpiry || !cardCvv) {
+                    messageContainer.textContent = 'Por favor, preencha todos os campos.';
+                    messageContainer.className = 'error';
+                    messageContainer.style.display = 'block';
+                    return;
+                }
+
+                // Simulação de pagamento bem-sucedido
+                messageContainer.textContent = 'Pagamento aprovado! Você agora é um assinante. Redirecionando...';
+                messageContainer.className = 'success';
+                messageContainer.style.display = 'block';
+
+                // Redireciona para o perfil, marcando como assinante
+                setTimeout(function() {
+                    // Idealmente, pegaríamos o e-mail do usuário logado.
+                    // Para simulação, vamos usar um e-mail genérico ou redirecionar para o login.
+                    // A melhor abordagem é redirecionar para o perfil com o status de assinante.
+                    window.location.href = `perfil.html?subscribed=true`;
+                }, 3000);
+            });
+        });
+    </script>
+
+</body>
+</html>

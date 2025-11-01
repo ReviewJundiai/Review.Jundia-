@@ -1,0 +1,398 @@
+:root {
+    --cor-primaria: #191919; /* Quase preto */
+    --cor-secundaria: #FFFFFF;
+    --cinza-texto: #333333;
+    --cinza-claro-fundo: #f9f9f9;
+    --fonte-titulo: 'Lexend', sans-serif; /* Nova fonte */
+    --fonte-texto: 'Lexend', sans-serif; /* Fonte atualizada */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-texto); /* Usa a fonte de texto */
+    background-color: var(--cor-secundaria); 
+    color: var(--cinza-texto);
+    line-height: 1.6;
+    overflow-x: hidden; /* Impede a rolagem horizontal */
+}
+
+/* --- SEÇÕES GERAIS --- */
+.main-content {
+    /* Garante que o conteúdo principal não fique escondido atrás do header fixo, se houver */
+    padding-top: 80px; 
+}
+
+.grid-destaques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.destaques h2, .planos-section h2, .form-container h2 {
+    font-family: var(--fonte-titulo);
+    color: var(--cor-primaria);
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5em;
+}
+
+.review-card {
+    background-color: #fcfcfc;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out; 
+    border-top: 3px solid var(--azul-marinho-secundario);
+}
+
+.review-card:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); 
+}
+
+.card-image-placeholder {
+    height: 200px;
+    background-color: #ededed;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--cinza-texto);
+    font-style: italic;
+}
+
+.review-card h3 {
+    font-family: var(--fonte-titulo);
+    color: var(--cor-primaria);
+    margin-bottom: 10px;
+}
+
+.cta-button {
+    background-color: var(--cor-primaria); 
+    color: var(--cor-secundaria);
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: background-color 0.3s ease, transform 0.3s ease; 
+    display: inline-block;
+    text-decoration: none;
+    line-height: normal;
+}
+
+.small-button {
+    background-color: var(--cor-primaria);
+    color: var(--cor-secundaria);
+    border: none;
+    padding: 8px 20px;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.small-button:hover {
+    background-color: #333;
+}
+
+/* --- ESTILO PLANOS (planos.html) --- */
+.planos-section, .destaques {
+    padding: 80px 50px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.grid-planos {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.plano-card {
+    background-color: var(--cor-secundaria);
+    padding: 30px;
+    border: 1px solid #ddd;
+    width: 30%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.plano-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--cor-primaria); /* Destaque ao passar o mouse */
+}
+
+.plano-card h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 1.8em;
+    color: var(--cor-primaria);
+    margin-bottom: 20px;
+}
+
+.plano-card .preco {
+    font-family: var(--fonte-titulo);
+    font-size: 2.5em;
+    font-weight: bold;
+    color: var(--cor-primaria); /* Preço em Verde Oliva */
+    margin-bottom: 20px;
+}
+
+.plano-card .mes {
+    font-size: 0.5em;
+    font-weight: normal;
+}
+
+.plano-card ul {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.plano-card ul li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    color: var(--cinza-texto);
+}
+
+.plano-card ul li.excluido {
+    color: #999;
+    text-decoration: line-through;
+}
+
+/* --- ESTILO LOGIN/CADASTRO (login.html) --- */
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 150px); /* Calcula a altura da tela menos header e footer */
+    padding: 50px;
+}
+
+.form-container {
+    background-color: var(--cor-secundaria);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid var(--verde-oliva-toque);
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--cor-primaria);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--cor-primaria);
+    outline: none;
+    background-color: var(--cor-secundaria);
+}
+
+.login-button, .cadastro-button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.login-button {
+    border: 1px solid var(--cor-primaria);
+}
+.login-button:hover {
+    background-color: #001A33;
+    border-color: #001A33;
+}
+
+.cadastro-button {
+    text-align: center;
+    display: block;
+    text-decoration: none;
+    border: 1px solid var(--cor-primaria); /* Borda Azul Marinho */
+    margin-top: 10px;
+}
+.cadastro-button:hover {
+    background-color: #e9ecef;
+    color: var(--cor-primaria);
+    border-color: #e9ecef;
+}
+
+.separator {
+    text-align: center;
+    margin: 20px 0;
+    font-style: italic;
+    color: #999;
+}
+
+/* --- HEADER E FOOTER --- */
+.header {
+    background-color: rgba(255, 255, 255, 0.9); /* Branco translúcido */
+    backdrop-filter: blur(10px); /* Efeito de vidro fosco */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); 
+    transition: background-color 0.3s ease;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo a {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--cor-primaria);
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-family: var(--fonte-titulo);
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.nav ul li {
+    margin-left: 30px;
+}
+
+.nav ul li a {
+    color: var(--cor-primaria);
+    text-decoration: none;
+    font-size: 1em;
+    padding-bottom: 3px;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav ul li a:hover {
+    color: #555;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Espaçamento entre os botões */
+}
+
+.help-button {
+    background-color: transparent;
+    color: var(--cor-primaria);
+    border: 1px solid var(--cor-primaria);
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: all 0.3s;
+}
+
+.help-button:hover {
+    background-color: var(--cor-primaria);
+    color: var(--cor-secundaria);
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #f0f0f0;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #333; 
+    transform: scale(1.02);
+}
+
+.cta-empresas-section {
+    background-color: var(--cinza-claro-fundo);
+    text-align: center;
+    padding: 80px 50px;
+}
+
+.cta-empresas-section h2 {
+    margin-bottom: 20px;
+}
+
+.footer {
+    background-color: var(--cor-primaria);
+    color: var(--cor-secundaria);
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.8em;
+}
+
+/* --- MEDIA QUERIES PARA RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+
+    body {
+        line-height: 1.5;
+    }
+
+    .planos-section, .destaques, .login-section {
+        padding: 60px 20px;
+    }
+
+    .header {
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .nav ul {
+        flex-direction: column;
+        margin-top: 15px;
+    }
+
+    .nav ul li {
+        margin: 10px 0;
+    }
+
+    .destaques h2, .planos-section h2, .form-container h2 {
+        font-size: 2em;
+    }
+
+    .grid-destaques {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-planos {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .plano-card {
+        width: 90%;
+        max-width: 400px;
+    }
+
+    .form-container {
+        padding: 30px 20px;
+    }
+}

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Review - Review Jundiaí</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        .review-detail-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+        .review-detail-section h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 30px 0;
+        }
+        .photo-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .review-description {
+            line-height: 1.8;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+        }
+        .rating-summary {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .location-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 20px; /* Espaço antes das estrelas */
+        }
+        .star-rating-display .star {
+            color: #ffc107; /* Amarelo para estrelas */
+        }
+        .user-rating-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+        .user-rating-section h3 {
+            margin-bottom: 15px;
+        }
+        .star-input .star {
+            font-size: 2em;
+            cursor: pointer;
+            color: #ccc;
+            transition: color 0.2s;
+        }
+        .star-input .star:hover,
+        .star-input .star.selected {
+            color: #ffc107;
+        }
+        #admin-delete-button {
+            display: none; /* Escondido por padrão */
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        #admin-delete-button:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">REVIEW JUNDIAÍ</a>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="planos.html">Planos</a></li>
+                <li><a href="index.html#reviews">Reviews</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="duvidas.html" class="help-button">Tire Dúvidas</a>
+            <a href="perfil.html" class="profile-button" title="Meu Perfil">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#191919"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm7.753 18.305c-.261-.586-.789-1.13-1.473-1.522-1.952-1.122-2.352-1.673-2.352-2.648 0-1.595 1.328-2.895 2.959-2.895 1.631 0 2.959 1.3 2.959 2.895 0 .975-.399 1.526-2.352 2.648-.684.392-1.212.936-1.473-1.522-.143.32-.143.695 0 1.015.261.586.789 1.13 1.473 1.522 1.952 1.122 2.352 1.673 2.352 2.648 0 .435-.111.846-.316 1.205-.206.359-.487.66-.82.894-1.282.914-2.933 1.41-4.684 1.41s-3.402-.496-4.684-1.41c-.333-.234-.614-.535-.82-.894-.205-.359-.316-.77-.316-1.205 0-.975.399-1.526 2.352-2.648.684-.392 1.212-.936 1.473-1.522.143-.32.143-.695 0-1.015-.261-.586-.789-1.13-1.473-1.522-1.952-1.122-2.352-1.673-2.352-2.648 0-1.595 1.328-2.895 2.959-2.895 1.631 0 2.959 1.3 2.959 2.895 0 .975-.399 1.526-2.352 2.648-.684.392-1.212.936-1.473-1.522z"/></svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="review-detail-section">
+            <h1 id="place-title">Carregando...</h1>
+
+            <div class="location-info">
+                <span>📍</span>
+                <span id="place-location"></span>
+            </div>
+
+            <div class="rating-summary">
+                <div class="star-rating-display" id="star-summary"></div>
+                <div id="rating-average"></div>
+                <div id="rating-count"></div>
+            </div>
+
+            <div class="photo-gallery" id="photo-gallery"></div>
+
+            <div class="review-description" id="review-description"></div>
+
+            <div class="user-rating-section">
+                <h3>Avalie este lugar</h3>
+                <div class="star-input" data-rating="0">
+                    <span class="star" data-value="1">☆</span>
+                    <span class="star" data-value="2">☆</span>
+                    <span class="star" data-value="3">☆</span>
+                    <span class="star" data-value="4">☆</span>
+                    <span class="star" data-value="5">☆</span>
+                </div>
+                <p id="rating-feedback" style="margin-top: 10px;"></p>
+
+                <button id="admin-delete-button">Excluir Review (Admin)</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Review Jundiaí. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Mini banco de dados com as informações dos locais ---
+            const reviewData = {
+                restaurante: {
+                    title: "Restaurante Elegance",
+                    location: "Rua das Flores, 123 - Centro, Jundiaí",
+                    description: "Localizado no coração de Jundiaí, o Restaurante Elegance oferece uma experiência gastronômica inesquecível. Com um menu que celebra a culinária italiana com um toque contemporâneo, cada prato é uma obra de arte. O ambiente é sofisticado e acolhedor, perfeito para um jantar romântico ou uma celebração especial.",
+                    photos: [
+                        "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1974",
+                        "https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=2070",
+                        "https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1974"
+                    ],
+                    rating: 4.2,
+                    ratingCount: 123
+                },
+                cafe: {
+                    title: "Café Sofistiqué",
+                    location: "Avenida dos Cafés, 456 - Anhangabaú, Jundiaí",
+                    description: "Um refúgio de tranquilidade e sabor. O Café Sofistiqué é conhecido por seus grãos especiais, doces artesanais e um ambiente aconchegante que convida a longas conversas. Ideal para uma pausa na rotina ou um encontro com amigos.",
+                    photos: [
+                        "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1974",
+                        "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=2071",
+                        "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=1974"
+                    ],
+                    rating: 4.9,
+                    ratingCount: 254
+                },
+                loja: {
+                    title: "Loja Exclusive",
+                    location: "Shopping Jundiaí, Piso Superior - Loja 789",
+                    description: "A Loja Exclusive é o destino para quem busca moda de luxo e peças únicas. Com uma curadoria de marcas renomadas e designers emergentes, oferece uma experiência de compra personalizada e um atendimento impecável.",
+                    photos: [
+                        "https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=2071",
+                        "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?q=80&w=1974",
+                        "https://images.unsplash.com/photo-1558133947-9b217a965a2d?q=80&w=2070"
+                    ],
+                    rating: 4.5,
+                    ratingCount: 88
+                },
+                parque: {
+                    title: "Parque da Cidade",
+                    location: "Rod. João Cereser, km 66 - Pinheirinho, Jundiaí",
+                    description: "O Parque da Cidade é o pulmão verde de Jundiaí. Com uma vasta área para caminhadas, ciclovias, quadras esportivas e um lindo lago, é o local ideal para atividades ao ar livre, piqueniques e momentos de lazer com a família.",
+                    photos: [
+                        "https://images.unsplash.com/photo-1595323512259-5353d39976a8",
+                        "https://images.unsplash.com/photo-1575930938136-91e3c84882a0",
+                        "https://images.unsplash.com/photo-1543094533-733435a0d464"
+                    ],
+                    rating: 4.8,
+                    ratingCount: 312
+                },
+                hotel: {
+                    title: "Hotel Jundiaí Palace",
+                    location: "Av. 9 de Julho, 3400 - Anhangabaú, Jundiaí",
+                    description: "Oferecendo o máximo de conforto e sofisticação, o Hotel Jundiaí Palace é a escolha perfeita para sua estadia. Com quartos modernos, piscina, academia e um restaurante de alta gastronomia, sua experiência será inesquecível.",
+                    photos: [
+                        "https://images.unsplash.com/photo-1566073771259-6a8506099945",
+                        "https://images.unsplash.com/photo-1582719508461-905c673771fd",
+                        "https://images.unsplash.com/photo-1611892440504-42a792e24d32"
+                    ],
+                    rating: 4.4,
+                    ratingCount: 155
+                }
+            };
+
+            // Pega os reviews criados pelo usuário do localStorage
+            const userReviews = JSON.parse(localStorage.getItem('userReviews')) || [];
+            const userReviewsData = {};
+            userReviews.forEach(review => {
+                userReviewsData[review.id] = review;
+            });
+
+            // Combina os reviews padrão com os do usuário
+            const allData = { ...reviewData, ...userReviewsData };
+
+            // --- Lógica para carregar o conteúdo dinamicamente ---
+            const urlParams = new URLSearchParams(window.location.search);
+            const placeId = urlParams.get('place') || 'restaurante'; // Padrão para restaurante se nada for passado
+            const data = allData[placeId];
+
+            // Preenche os elementos da página com os dados corretos
+            document.getElementById('place-title').textContent = data.title;
+            document.getElementById('place-location').textContent = data.location;
+            document.getElementById('review-description').innerHTML = `<p>${data.description}</p>`;
+            
+            const gallery = document.getElementById('photo-gallery');
+            gallery.innerHTML = ''; // Limpa a galeria
+            data.photos.forEach(photoUrl => {
+                gallery.innerHTML += `<img src="${photoUrl}" alt="Foto de ${data.title}">`;
+            });
+
+            // Preenche a avaliação inicial
+            let totalRatings = data.ratingCount;
+            let currentSumOfRatings = totalRatings * data.rating;
+            document.getElementById('rating-average').innerHTML = `<strong>${data.rating.toFixed(1)}</strong> de 5 estrelas`;
+            document.getElementById('rating-count').textContent = `(${totalRatings} avaliações)`;
+            
+            const starSummary = document.getElementById('star-summary');
+            starSummary.innerHTML = '';
+            for (let i = 1; i <= 5; i++) {
+                starSummary.innerHTML += `<span class="star">${i <= data.rating ? '★' : '☆'}</span>`;
+            }
+
+            // --- Lógica de avaliação do usuário (como estava antes) ---
+            const stars = document.querySelectorAll('.star-input .star');
+            const ratingFeedback = document.getElementById('rating-feedback');
+
+            // --- Lógica de Administrador ---
+            const isAdmin = urlParams.get('admin') === 'true';
+            const deleteButton = document.getElementById('admin-delete-button');
+
+            // Mostra o botão de exclusão se o usuário for admin
+            if (isAdmin) {
+                deleteButton.style.display = 'block';
+            }
+
+            deleteButton.addEventListener('click', function() {
+                if (confirm('Você tem certeza que deseja excluir este review? Esta ação não pode ser desfeita.')) {
+                    // Pega os reviews do localStorage
+                    let currentReviews = JSON.parse(localStorage.getItem('userReviews')) || [];
+                    // Filtra para remover o review criado pelo usuário com o ID correspondente
+                    currentReviews = currentReviews.filter(review => review.id !== placeId);
+                    // Salva a lista atualizada de volta no localStorage
+                    localStorage.setItem('userReviews', JSON.stringify(currentReviews));
+
+                    // Para reviews padrão, não há o que fazer no localStorage,
+                    // mas o ideal seria remover o card do index.html e o dado daqui,
+                    // como fizemos anteriormente. Esta função agora foca em conteúdo gerado pelo usuário.
+                    // Se for um review padrão, ele apenas será "ignorado" no próximo carregamento
+                    // se você remover o card do index.html.
+
+                    // Avisa o admin e redireciona
+                    alert('Review excluído com sucesso!');
+                    window.location.href = 'index.html';
+                }
+            });
+
+            
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const ratingValue = parseInt(this.dataset.value);
+                    
+                    // Atualiza o total de avaliações e a soma
+                    totalRatings++;
+                    currentSumOfRatings += ratingValue;
+                    const newAverage = (currentSumOfRatings / totalRatings).toFixed(1);
+
+                    // Atualiza a exibição na tela
+                    document.getElementById('rating-average').innerHTML = `<strong>${newAverage}</strong> de 5 estrelas`;
+                    document.getElementById('rating-count').textContent = `(${totalRatings} avaliações)`;
+                    ratingFeedback.textContent = `Obrigado por sua avaliação de ${ratingValue} estrela(s)!`;
+
+                    // Desabilita novos cliques para não avaliar de novo
+                    stars.forEach(s => s.style.pointerEvents = 'none');
+                });
+
+                star.addEventListener('mouseover', function() {
+                    const ratingValue = parseInt(this.dataset.value);
+                    highlightStars(ratingValue);
+                });
+
+                star.addEventListener('mouseout', function() {
+                    highlightStars(0); // Limpa o hover
+                });
+            });
+
+            function highlightStars(value) {
+                stars.forEach(star => {
+                    if (parseInt(star.dataset.value) <= value) {
+                        star.style.color = '#ffc107';
+                    } else {
+                        star.style.color = '#ccc';
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

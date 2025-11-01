@@ -1,0 +1,393 @@
+/* Definição das variáveis de cores para facilitar a mudança */
+:root {
+    --branco-principal: #FFFFFF;
+    --azul-marinho-secundario: #001F3F;
+    --verde-oliva-toque: #808000;
+    --cinza-texto: #333333;
+    --fonte-titulo: 'Playfair Display', serif; /* Nova fonte */
+    --fonte-texto: 'Roboto', sans-serif; /* Nova fonte */
+}
+
+/* Inclua esta linha no seu index.html, mas é bom ter o nome aqui */
+/* @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;700&display=swap'); */ 
+/* Reset básico para melhor controle */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-texto); /* Usa a fonte de texto */
+    background-color: var(--branco-principal); 
+    color: var(--cinza-texto);
+    line-height: 1.6;
+}
+
+/* ... (Mantenha o restante do CSS anterior, mas mude onde usa fonte) ... */
+
+/* Atualizando fontes dos títulos */
+.hero-section h1 {
+    font-family: var(--fonte-titulo); /* Usa a fonte de título */
+    font-size: 3.5em; /* Aumentado */
+    margin-bottom: 15px;
+    color: var(--azul-marinho-secundario); 
+    letter-spacing: 4px;
+}
+.destaques h2, .planos-section h2, .form-container h2 {
+    font-family: var(--fonte-titulo);
+    color: var(--azul-marinho-secundario);
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5em;
+}
+
+/* --- ESTILO DESTAQUES (index.html) --- */
+
+.destaques {
+    padding: 80px 50px;
+    background-color: #f7f7f7; /* Um branco suave */
+}
+
+.grid-destaques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.review-card {
+    background-color: var(--branco-principal);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.card-image-placeholder {
+    height: 200px;
+    background-color: #ededed;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--cinza-texto);
+    font-style: italic;
+    border: 3px solid transparent; /* Padrão */
+}
+/* Toque verde oliva na borda do local para foto */
+.verde-oliva-borda {
+    border: 3px solid var(--verde-oliva-toque);
+}
+
+.review-card h3 {
+    font-family: var(--fonte-titulo);
+    color: var(--azul-marinho-secundario);
+    margin-bottom: 10px;
+}
+
+.small-button {
+    background-color: var(--azul-marinho-secundario);
+    color: var(--branco-principal);
+    border: none;
+    padding: 8px 20px;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.small-button:hover {
+    background-color: var(--verde-oliva-toque);
+}
+
+
+/* --- ESTILO PLANOS (planos.html) --- */
+
+.planos-section {
+    padding: 80px 50px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.grid-planos {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.plano-card {
+    background-color: var(--branco-principal);
+    padding: 30px;
+    border: 1px solid #ddd;
+    width: 30%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.plano-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--verde-oliva-toque); /* Destaque ao passar o mouse */
+}
+
+.plano-card h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 1.8em;
+    color: var(--azul-marinho-secundario);
+    margin-bottom: 20px;
+}
+
+.plano-card .preco {
+    font-family: var(--fonte-titulo);
+    font-size: 2.5em;
+    font-weight: bold;
+    color: var(--verde-oliva-toque); /* Preço em Verde Oliva */
+    margin-bottom: 20px;
+}
+
+.plano-card .mes {
+    font-size: 0.5em;
+    font-weight: normal;
+}
+
+.plano-card ul {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.plano-card ul li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    color: var(--cinza-texto);
+}
+
+.plano-card ul li.excluido {
+    color: #999;
+    text-decoration: line-through;
+}
+
+
+/* --- ESTILO LOGIN/CADASTRO (login.html) --- */
+
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 50px;
+}
+
+.form-container {
+    background-color: var(--branco-principal);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid var(--verde-oliva-toque); /* Toque Verde Oliva */
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--azul-marinho-secundario);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--verde-oliva-toque);
+    outline: none;
+    background-color: var(--branco-principal);
+}
+
+.login-button {
+    width: 100%;
+    margin-top: 10px;
+    background-color: var(--azul-marinho-secundario);
+    color: var(--branco-principal);
+    border: 1px solid var(--azul-marinho-secundario);
+}
+.login-button:hover {
+    background-color: #001A33;
+    border-color: #001A33;
+}
+
+.cadastro-button {
+    width: 100%;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+    background-color: var(--branco-principal);
+    color: var(--azul-marinho-secundario);
+    border: 1px solid var(--azul-marinho-secundario); /* Borda Azul Marinho */
+    margin-top: 10px;
+}
+.cadastro-button:hover {
+    background-color: var(--verde-oliva-toque);
+    color: var(--branco-principal);
+    border-color: var(--verde-oliva-toque);
+}
+
+.separator {
+    text-align: center;
+    margin: 20px 0;
+    font-style: italic;
+    color: #999;
+}
+
+.header {
+    background-color: var(--azul-marinho-secundario); /* Cor secundária: Azul Marinho */
+    color: var(--branco-principal);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    /* Sombra mais elegante e sutil */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); 
+    /* Adiciona uma transição para a rolagem (se for usar scroll) */
+    transition: background-color 0.3s ease;
+    z-index: 1000; /* Garante que fique acima de outros elementos */
+}
+/* Adicione este efeito ao seu styles.css */
+.nav ul li a:hover {
+    /* Toque sutil de Verde Oliva ao passar o mouse */
+    border-bottom: 2px solid var(--verde-oliva-toque); 
+    color: var(--verde-oliva-toque); /* Muda a cor da fonte sutilmente */
+    transform: translateY(-2px); /* Efeito de levitar */
+}
+/* Atualizações no seu styles.css */
+/* --- ESTILO DESTAQUES (index.html) --- */
+
+.destaques {
+    padding: 100px 50px;
+    background-color: var(--branco-principal); /* Fundo da seção em branco puro */
+}
+
+/* Cor de fundo para os cards */
+.review-card {
+    background-color: #fcfcfc; /* Um branco quase imperceptível */
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    /* **ANIMAÇÃO:** Transição suave para efeitos de hover */
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out; 
+    border-top: 3px solid var(--azul-marinho-secundario);
+}
+
+/* Efeito de Elevação (Animação) */
+.review-card:hover {
+    /* Eleva o card e aumenta a sombra */
+    transform: translateY(-8px); 
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); 
+}
+
+/* Ajuste no placeholder da imagem */
+.card-image-placeholder {
+    height: 250px; /* Aumenta o tamanho */
+    background-color: #ededed;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--cinza-texto);
+    font-style: italic;
+    /* Toque de Verde Oliva mais definido */
+    border: 1px solid var(--verde-oliva-toque); 
+    background-color: #f0f0f0; 
+}
+
+/* Atualização no seu styles.css */
+.cta-button {
+    background-color: var(--verde-oliva-toque); 
+    color: var(--branco-principal);
+    border: none;
+    padding: 15px 40px; /* Botão maior e mais impactante */
+    font-size: 1.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    letter-spacing: 2px;
+    /* **ANIMAÇÃO:** Transição suave */
+    transition: background-color 0.3s ease, transform 0.3s ease; 
+    display: inline-block; /* Garante que o A se comporte como botão */
+    text-decoration: none; /* Remove sublinhado */
+}
+
+.cta-button:hover {
+    /* Escurece levemente o verde oliva ao passar o mouse */
+    background-color: #6B8E23; 
+    transform: scale(1.02); /* Efeito de 'pulsar' */
+}
+/* ... (O restante do CSS anterior pode ser mantido ou veja no final) ... */
+
+/* --- MEDIA QUERIES PARA RESPONSIVIDADE --- */
+/* Aplicado em telas com largura máxima de 768px (tablets e celulares) */
+@media (max-width: 768px) {
+
+    /* --- AJUSTES GERAIS --- */
+    body {
+        line-height: 1.5; /* Reduz um pouco a altura da linha */
+    }
+
+    .page-section {
+        padding: 60px 20px; /* Reduz o espaçamento das seções */
+    }
+
+    /* --- CABEÇALHO (HEADER) --- */
+    .header {
+        flex-direction: column; /* Empilha o logo e a navegação */
+        padding: 20px;
+        text-align: center;
+    }
+
+    .nav ul {
+        flex-direction: column; /* Empilha os links do menu */
+        margin-top: 15px;
+    }
+
+    .nav ul li {
+        margin: 10px 0; /* Ajusta a margem para o layout vertical */
+    }
+
+    /* --- TÍTULOS E TEXTOS --- */
+    .hero-section h1, #inicio h1 {
+        font-size: 2.5em; /* Reduz o tamanho do título principal */
+        letter-spacing: 2px;
+    }
+
+    .destaques h2, .planos-section h2, .form-container h2, .page-section h2 {
+        font-size: 2em; /* Reduz o tamanho dos títulos de seção */
+    }
+
+    /* --- GRIDS (REVIEWS E PLANOS) --- */
+    .grid-destaques {
+        grid-template-columns: 1fr; /* Força uma única coluna */
+    }
+
+    .grid-planos {
+        flex-direction: column; /* Empilha os cards de plano */
+        align-items: center; /* Centraliza os cards */
+    }
+
+    .plano-card {
+        width: 90%; /* Ocupa quase toda a largura da tela */
+        max-width: 400px; /* Limita a largura máxima */
+    }
+
+    /* --- FORMULÁRIO DE LOGIN --- */
+    .form-container {
+        padding: 30px 20px;
+    }
+}

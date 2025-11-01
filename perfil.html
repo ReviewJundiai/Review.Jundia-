@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - Review Jundiaí</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        .profile-section .form-container {
+            border-top: 5px solid #191919; /* Preto */
+            text-align: center;
+        }
+        .profile-pic-container {
+            margin-bottom: 20px;
+        }
+        #profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ddd;
+        }
+        .user-email {
+            font-size: 1.2em;
+            color: #555;
+            margin-top: 10px;
+            margin-bottom: 40px;
+        }
+
+        /* Estilos para a seção de reviews do usuário */
+        .my-reviews-section {
+            padding: 50px;
+            background-color: #f9f9f9;
+        }
+        .my-reviews-section h2 {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+        #review-form {
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        #subscription-prompt {
+            display: none; /* Escondido por padrão */
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+            background: #f9f9f9;
+            padding: 40px;
+            text-align: center;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        #my-reviews-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 30px;
+        }
+        .my-review-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .my-review-card img {
+            max-width: 100px;
+            height: auto;
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+        #file-input {
+            display: none;
+        }
+        .change-pic-label {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #191919;
+            color: #FFFFFF;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        .change-pic-label:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">REVIEW JUNDIAÍ</a>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="planos.html">Planos</a></li>
+                <li><a href="index.html#reviews">Reviews</a></li>
+                <li><a href="login.html">Sair</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="duvidas.html" class="help-button">Tire Dúvidas</a>
+            <a href="perfil.html" class="profile-button" title="Meu Perfil">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#191919"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm7.753 18.305c-.261-.586-.789-1.13-1.473-1.522-1.952-1.122-2.352-1.673-2.352-2.648 0-1.595 1.328-2.895 2.959-2.895 1.631 0 2.959 1.3 2.959 2.895 0 .975-.399 1.526-2.352 2.648-.684.392-1.212.936-1.473-1.522-.143.32-.143.695 0 1.015.261.586.789 1.13 1.473 1.522 1.952 1.122 2.352 1.673 2.352 2.648 0 .435-.111.846-.316 1.205-.206.359-.487.66-.82.894-1.282.914-2.933 1.41-4.684 1.41s-3.402-.496-4.684-1.41c-.333-.234-.614-.535-.82-.894-.205-.359-.316-.77-.316-1.205 0-.975.399-1.526 2.352-2.648.684-.392 1.212-.936 1.473-1.522.143-.32.143-.695 0-1.015-.261-.586-.789-1.13-1.473-1.522-1.952-1.122-2.352-1.673-2.352-2.648 0-1.595 1.328-2.895 2.959-2.895 1.631 0 2.959 1.3 2.959 2.895 0 .975-.399 1.526-2.352 2.648-.684.392-1.212.936-1.473-1.522z"/></svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="profile-section login-section">
+            <div class="form-container">
+                <h2>Meu Perfil</h2>
+                <div class="profile-pic-container">
+                    <img id="profile-pic" src="https://via.placeholder.com/150" alt="Foto de Perfil">
+                </div>
+                <input type="file" id="file-input" accept="image/*">
+                <label for="file-input" class="change-pic-label">Alterar Foto</label>
+
+                <p class="user-email" id="user-email-display">Carregando...</p>
+            </div>
+        </section>
+    </main>
+
+    <section class="my-reviews-section">
+        <h2>Criar Novo Review</h2>
+        <form id="review-form">
+            <div class="input-group">
+                <label for="review-title">Nome do Lugar</label>
+                <input type="text" id="review-title" required>
+            </div>
+            <div class="input-group">
+                <label for="review-description">Descrição</label>
+                <textarea id="review-description" rows="5" required></textarea>
+            </div>
+            <div class="input-group">
+                <label for="review-photos">Fotos do Lugar (selecione várias)</label>
+                <input type="file" id="review-photos" accept="image/*" multiple>
+            </div>
+            <button type="submit" class="cta-button">Publicar Review</button>
+        </form>
+
+        <div id="subscription-prompt">
+            <h3>Torne-se um Assinante!</h3>
+            <p>Apenas assinantes podem criar novos reviews e compartilhar suas experiências com a comunidade.</p>
+            <a href="planos.html" class="cta-button" style="margin-top: 20px;">Ver Planos</a>
+        </div>
+
+        <div id="feedback-message" style="text-align: center; margin-bottom: 20px;"></div>
+
+        <h2>Meus Reviews</h2>
+        <div id="my-reviews-container">
+            <p id="no-reviews-message">Você ainda não publicou nenhum review.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 Review Jundiaí. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Pega o e-mail da URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const email = urlParams.get('email');
+            const emailDisplay = document.getElementById('user-email-display');
+
+            if (email) {
+                emailDisplay.textContent = `E-mail: ${email}`;
+            } else {
+                emailDisplay.textContent = 'E-mail não encontrado.';
+            }
+
+            // Lógica para alterar a foto
+            const fileInput = document.getElementById('file-input');
+            const profilePic = document.getElementById('profile-pic');
+
+            if (fileInput) {
+                // Carrega a foto do localStorage se ela existir
+                const savedPic = localStorage.getItem('userProfilePic');
+                if (savedPic) {
+                    profilePic.src = savedPic;
+                }
+
+                fileInput.addEventListener('change', function(event) {
+                    const file = event.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            const dataUrl = e.target.result;
+                            // Atualiza a imagem na página
+                            profilePic.src = dataUrl;
+                            // Salva a imagem no localStorage para uso em todo o site
+                            localStorage.setItem('userProfilePic', dataUrl);
+                            // Atualiza o ícone do header na mesma hora
+                            updateHeaderProfileIcon(dataUrl);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            // Lógica para mostrar/esconder formulário de review
+            const isSubscribed = urlParams.get('subscribed') === 'true';
+            const reviewFormContainer = document.getElementById('review-form');
+            const subscriptionPrompt = document.getElementById('subscription-prompt');
+
+            if (!isSubscribed) {
+                reviewFormContainer.style.display = 'none';
+                subscriptionPrompt.style.display = 'block';
+            }
+
+
+            // Lógica para o formulário de review
+            const reviewForm = document.getElementById('review-form');
+            const reviewsContainer = document.getElementById('my-reviews-container');
+            const noReviewsMessage = document.getElementById('no-reviews-message');
+            const feedbackMessage = document.getElementById('feedback-message');
+
+            reviewForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                const title = document.getElementById('review-title').value.trim();
+                const description = document.getElementById('review-description').value.trim();
+                const photos = document.getElementById('review-photos').files;
+
+                // Remove a mensagem "nenhum review" se ela existir
+                if (noReviewsMessage) {
+                    noReviewsMessage.style.display = 'none';
+                }
+
+                // Função para converter um arquivo para data URL
+                const toBase64 = file => new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.readAsDataURL(file);
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = error => reject(error);
+                });
+
+                // Converte todas as fotos para base64
+                async function processAndSaveReview() {
+                    const photoPromises = [];
+                    for (let i = 0; i < photos.length; i++) {
+                        photoPromises.push(toBase64(photos[i]));
+                    }
+
+                    const photoDataUrls = await Promise.all(photoPromises);
+
+                    // Cria o objeto do review
+                    const newReview = {
+                        id: `review-${Date.now()}`, // ID único
+                        title: title,
+                        description: description,
+                        photos: photoDataUrls,
+                        rating: 0, // Avaliação inicial
+                        ratingCount: 0
+                    };
+
+                    // Salva no localStorage
+                    const existingReviews = JSON.parse(localStorage.getItem('userReviews')) || [];
+                    existingReviews.unshift(newReview); // Adiciona no início
+                    localStorage.setItem('userReviews', JSON.stringify(existingReviews));
+
+                    // Cria o card para exibir na página de perfil
+                    const reviewCard = document.createElement('div');
+                    reviewCard.className = 'my-review-card';
+
+                    let photosHTML = '';
+                    photoDataUrls.forEach(photoUrl => {
+                        photosHTML += `<img src="${photoUrl}" alt="Foto do review">`;
+                    });
+
+                    reviewCard.innerHTML = `
+                        <h3>${title}</h3>
+                        <p>${description}</p>
+                        <div>${photosHTML}</div>
+                    `;
+
+                    // Adiciona o novo card no topo da lista na página de perfil
+                    reviewsContainer.prepend(reviewCard);
+
+                    // Limpa o formulário e dá feedback
+                    reviewForm.reset();
+                    feedbackMessage.textContent = 'Review publicado com sucesso! Ele já está visível na página inicial.';
+                    setTimeout(() => { feedbackMessage.textContent = ''; }, 4000);
+                }
+
+                processAndSaveReview();
+            });
+
+            // Função para atualizar o ícone do header (reutilizável)
+            function updateHeaderProfileIcon(picUrl) {
+                const profileButton = document.querySelector('.profile-button');
+                if (profileButton && picUrl) {
+                    profileButton.innerHTML = `<img src="${picUrl}" alt="Foto de Perfil" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+                }
+            }
+
+            // Verifica e atualiza o ícone do header ao carregar a página
+            const savedPicOnLoad = localStorage.getItem('userProfilePic');
+            if (savedPicOnLoad) {
+                updateHeaderProfileIcon(savedPicOnLoad);
+            }
+
+            // Adicionado para carregar a foto no ícone do header em outras páginas
+            const savedPic = localStorage.getItem('userProfilePic');
+            if (savedPic) {
+                updateHeaderProfileIcon(savedPic);
+            }
+
+        });
+    </script>
+</html>
